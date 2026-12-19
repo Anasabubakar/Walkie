@@ -23,11 +23,10 @@
   <img alt="Expo" src="https://img.shields.io/badge/Expo-v58-000020?style=flat-square&logo=expo&logoColor=white">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white">
   <img alt="Zero WAN" src="https://img.shields.io/badge/Network-100%25%20Offline-C4F45B?style=flat-square&labelColor=101011">
-  <img alt="Latency" src="https://img.shields.io/badge/Audio%20Transit-%3C20ms-brightgreen?style=flat-square">
 </p>
 
 <p>
-  <a href="#-quick-start"><b>Quick start</b></a> ·
+  <a href="#-quick-start-two-phone-offline-setup"><b>Quick start</b></a> ·
   <a href="#-features"><b>Features</b></a> ·
   <a href="#-screenshots"><b>Screenshots</b></a> ·
   <a href="#-architecture"><b>Architecture</b></a> ·
@@ -52,6 +51,8 @@
 <br><br>
 
 <img src="docs/images/backstage-crew-context.png" alt="Walkie in production: Stage crew and venue staff operating Walkie over offline local router Wi-Fi" width="100%">
+
+<p align="center"><a href="CONTRIBUTING.md"><b>Contribute</b></a> · <a href="https://github.com/Anasabubakar/Walkie/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22"><b>Good first issues</b></a> · <a href="ROADMAP.md"><b>Contributor roadmap</b></a> · <a href="SECURITY.md"><b>Security</b></a></p>
 
 </div>
 
@@ -246,11 +247,13 @@ Walkie enforces strict separation across three specialized layers:
 - Rust stable toolchain with `cargo-ndk` installed:
   ```bash
   cargo install cargo-ndk
-  rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+  rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android
   ```
 
 ### 1. Run Tests & Validation
 ```bash
+npm ci
+
 # Run Rust unit and integration test suite
 cargo test --manifest-path rust/walkie-core/Cargo.toml
 
@@ -263,9 +266,12 @@ npx tsc --noEmit
 
 ### 2. Cross-Compile Rust Engine for Android
 ```bash
+npx expo prebuild --platform android --no-install
 cd rust/walkie-core
-cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -o ../../android/app/src/main/jniLibs build --release
+cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -t x86 -o ../../android/app/src/main/jniLibs build --release
 cd ../..
+mkdir -p android/app/src/main/res/drawable
+cp modules/expo-walkie-core/android/src/main/res/drawable/ic_stat_walkie.xml android/app/src/main/res/drawable/
 ```
 
 ### 3. Generate Offline JavaScript Bundle
@@ -300,6 +306,18 @@ adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 - [**Platform Icon Specification**](docs/PLATFORM_ICON_GUIDE.md): Technical requirements for Android adaptive icons and iOS 18 icon layers.
 
 ---
+
+## 🤝 Pick your first contribution
+
+Make it easier for a crew to set up a channel and recover from interruptions at a venue.
+
+| Experience | A place to start |
+| --- | --- |
+| Beginner | [Create a one-page sound check for event volunteers](https://github.com/Anasabubakar/Walkie/issues/1) |
+| Intermediate | [Test releasing talk twice](https://github.com/Anasabubakar/Walkie/issues/5) |
+| Advanced | [Build a repeatable Rust relay timing benchmark](https://github.com/Anasabubakar/Walkie/issues/10) |
+
+Check the issue is open, leave a comment and follow the [contributor guide](CONTRIBUTING.md). See [all ten starting points](ROADMAP.md) or [browse open issues](https://github.com/Anasabubakar/Walkie/issues).
 
 ## 📄 License
 

@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a reproducible problem in Walkie
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "For security problems see SECURITY.md. Use a test channel. Leave out voices, real venue names, Wi-Fi credentials, pairing details and device IDs."
+  - type: textarea
+    id: environment
+    attributes:
+      label: Version and environment
+      description: "Android version, handset model, host or participant role and audio route. Include the release or commit."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Use the smallest example you can share.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true
