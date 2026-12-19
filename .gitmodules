@@ -1,0 +1,3 @@
+[submodule "tools/rust-anything"]
+	path = tools/rust-anything
+	url = https://github.com/Anasabubakar/rust-anything.git
